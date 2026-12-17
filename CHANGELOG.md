@@ -1,3 +1,9 @@
+## [1.1.7](https://github.com/Diaszano/pratoo/compare/v1.1.6...v1.1.7) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** bump the kotlin group across 1 directory with 6 updates ([#65](https://github.com/Diaszano/pratoo/issues/65)) ([1aa84d3](https://github.com/Diaszano/pratoo/commit/1aa84d31c52a28d3524196e3eb98a8979df2c400))
+
 ## [1.1.6](https://github.com/Diaszano/pratoo/compare/v1.1.5...v1.1.6) (2026-12-17)
 
 ### Bug Fixes
