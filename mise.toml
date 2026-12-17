@@ -1,0 +1,22 @@
+# Gradle comes from the wrapper (./gradlew) and the Android SDK from the runner image.
+[tools]
+java = "temurin-17.0.21.1+2"
+actionlint = "1.7.12"
+shellcheck = "0.12.0" # actionlint runs it on the workflow scripts
+
+[tasks.fmt-check]
+run = "./gradlew ktlintCheck :app:ktlintCheck"
+
+[tasks.lint]
+run = ["./gradlew :app:lintDebug", "actionlint"]
+
+[tasks.test]
+run = "./gradlew test"
+
+[tasks.build]
+run = "./gradlew :app:assembleDebug"
+
+# .github/workflows/ci.yml runs this same task. One task at a time: Gradle invocations
+# started in parallel in the same project only wait on each other's locks.
+[tasks.ci]
+run = [{ task = "fmt-check" }, { task = "lint" }, { task = "test" }, { task = "build" }]
