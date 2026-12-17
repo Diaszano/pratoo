@@ -1,3 +1,9 @@
+## [1.1.8](https://github.com/Diaszano/pratoo/compare/v1.1.7...v1.1.8) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** bump androidx.compose:compose-bom to 2026.12.00 ([#75](https://github.com/Diaszano/pratoo/issues/75)) ([19db5c9](https://github.com/Diaszano/pratoo/commit/19db5c996a2e7804f538f0a497248872d46dddea))
+
 ## [1.1.7](https://github.com/Diaszano/pratoo/compare/v1.1.6...v1.1.7) (2026-12-17)
 
 ### Bug Fixes
