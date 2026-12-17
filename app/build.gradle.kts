@@ -11,7 +11,7 @@ plugins {
 
 android {
     namespace = "com.diaszano.pratoo"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "com.diaszano.pratoo"
