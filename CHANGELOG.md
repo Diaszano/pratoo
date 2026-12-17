@@ -1,3 +1,9 @@
+## [1.1.6](https://github.com/Diaszano/pratoo/compare/v1.1.5...v1.1.6) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** bump gradle-wrapper from 9.7.1 to 9.9.4 ([#72](https://github.com/Diaszano/pratoo/issues/72)) ([b2b3f31](https://github.com/Diaszano/pratoo/commit/b2b3f316ad723f99ff93c998795f5045c1d0f39c))
+
 ## [1.1.5](https://github.com/Diaszano/pratoo/compare/v1.1.4...v1.1.5) (2026-12-17)
 
 ### Bug Fixes
