@@ -1,61 +1,76 @@
+# Tools pinned in mise.toml are not covered here: .github/workflows/mise-tools.yml bumps them.
 version: 2
 updates:
-  - package-ecosystem: "gradle"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-      timezone: "America/Sao_Paulo"
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'America/Sao_Paulo'
+    # Skip releases younger than a few days to dodge compromised or broken publishes
+    cooldown:
+      default-days: 3
+    labels:
+      - 'dependencies'
+      - 'github-actions'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    groups:
+      actions:
+        patterns: ['*']
+
+  # Dependencies that ship in the APK use "fix", so semantic-release cuts a version
+  - package-ecosystem: 'gradle'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'America/Sao_Paulo'
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 10
     labels:
-      - "dependencies"
-      - "automerge"
+      - 'dependencies'
+      - 'automerge'
     commit-message:
-      prefix: "chore"
-      prefix-development: "chore"
-      include: "scope"
+      prefix: 'fix'
+      include: 'scope'
     groups:
       kotlin:
         patterns:
-          - "org.jetbrains.kotlin*"
-          - "org.jetbrains.kotlinx*"
-          - "com.google.devtools.ksp"
+          - 'org.jetbrains.kotlin*'
+          - 'org.jetbrains.kotlinx*'
+          - 'com.google.devtools.ksp'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       androidx:
         patterns:
-          - "androidx.*"
+          - 'androidx.*'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       hilt:
         patterns:
-          - "com.google.dagger*"
-          - "androidx.hilt*"
+          - 'com.google.dagger*'
+          - 'androidx.hilt*'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       compose:
         patterns:
-          - "androidx.compose*"
+          - 'androidx.compose*'
         update-types:
-          - "minor"
-          - "patch"
+          - 'minor'
+          - 'patch'
       testing:
         patterns:
-          - "junit"
-          - "org.jetbrains.kotlinx*"
-          - "app.cash.turbine"
+          - 'junit'
+          - 'org.jetbrains.kotlinx*'
+          - 'app.cash.turbine'
         update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    labels:
-      - "dependencies"
-      - "github-actions"
+          - 'minor'
+          - 'patch'

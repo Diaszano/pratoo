@@ -13,11 +13,13 @@ Obrigado pelo interesse em contribuir! Aqui estão as diretrizes para manter o p
 
 | Prefixo | Uso |
 |---------|-----|
-| `feature/` | Nova funcionalidade |
+| `feat/` | Nova funcionalidade |
 | `fix/` | Correção de bug |
 | `refactor/` | Refatoração sem mudança de comportamento |
 | `docs/` | Documentação |
 | `chore/` | Tarefas de manutenção (dependências, build, CI) |
+
+O nome completo segue `<tipo>/<descricao-em-kebab-case>`, em minúsculas, com um dos tipos de commit abaixo (ou `hotfix`). O CI valida o nome do branch, o título do PR e todos os commits.
 
 ## Estilo de commit
 
@@ -54,7 +56,7 @@ Antes de abrir um PR, execute:
 ./gradlew :app:assembleDebug
 ```
 
-O CI roda os mesmos checks automaticamente. PRs só são mergeados se todos passarem.
+O CI roda os mesmos checks automaticamente (`mise run ci`). PRs só são mergeados se todos passarem.
 
 ## Convenções do projeto
 

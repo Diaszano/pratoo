@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Job ids double as the check names a "main" ruleset requires (pr-checks, quality);
+# renaming them, or giving them a `name:`, changes the names the ruleset has to require
+jobs:
+  pr-checks:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Validate branch name, PR title and commits
+        uses: Diaszano/workflows/actions/pr-checks@v2
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup project
+        uses: Diaszano/workflows/actions/setup@v2
+        with:
+          cache-paths: ~/.gradle/caches
+          cache-key-files: '**/*.gradle.kts'
+
+      # The same task runs locally: fmt-check, lint, test and build of mise.toml
+      - name: Format, lint, test and build
+        run: mise run ci
+
+      - name: Upload lint and test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-reports
+          path: |
+            app/build/reports/lint-results-*.html
+            app/build/reports/ktlint/
+            app/build/reports/tests/
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: pratoo-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
