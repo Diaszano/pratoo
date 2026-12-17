@@ -73,3 +73,6 @@ lint-report.html
 lint-results-*.xml
 lint-baseline.xml
 reports/
+
+# ── Git worktrees ──────────────────────────────────────────────────
+.worktrees/

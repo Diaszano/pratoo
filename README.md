@@ -2,7 +2,7 @@
 
 > App Android de receitas pessoais — salve, organize e compartilhe suas receitas favoritas.
 
-![CI](https://github.com/Diaszano/pratoo/actions/workflows/build.yml/badge.svg)
+![CI](https://github.com/Diaszano/pratoo/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/github/license/Diaszano/pratoo)
 ![Kotlin](https://img.shields.io/badge/kotlin-2.2.10-purple)
 ![Android SDK](https://img.shields.io/badge/minSDK-29-brightgreen)
@@ -110,17 +110,11 @@ Consulte [docs/database-schema.md](docs/database-schema.md) para a documentaçã
 
 ## Releases
 
-As releases são geradas automaticamente via GitHub Actions. Basta criar uma tag semântica:
+As releases são geradas automaticamente via GitHub Actions. Cada push na `main` roda o [semantic-release](https://semantic-release.gitbook.io/): se houver commit `feat`, `fix` ou com `!`, o CI vai:
 
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
-
-O CI vai:
-1. Buildar o APK e AAB de release
-2. Assinar (se as secrets estiverem configuradas)
-3. Criar uma GitHub Release com os artefatos
+1. Gravar a versão em `app/build.gradle.kts` e o `CHANGELOG.md`, no commit `chore(release): X [skip ci]`
+2. Criar a tag `vX` e a GitHub Release
+3. Buildar o APK e o AAB de release a partir da tag e anexá-los à release
 
 ## Como contribuir
 
