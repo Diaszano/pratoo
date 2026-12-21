@@ -1,3 +1,10 @@
+## [1.1.9](https://github.com/Diaszano/pratoo/compare/v1.1.8...v1.1.9) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** bump androidx.core:core-ktx from 1.19.1 to 1.20.0 in the androidx group ([#77](https://github.com/Diaszano/pratoo/issues/77)) ([3a2cab9](https://github.com/Diaszano/pratoo/commit/3a2cab91f5d35dc1e277b8af05613a3245dd3287))
+* **deps:** bump com.google.devtools.ksp from 2.3.15 to 2.3.16 in the kotlin group ([#76](https://github.com/Diaszano/pratoo/issues/76)) ([ca7b712](https://github.com/Diaszano/pratoo/commit/ca7b712b3983d4d06541e0b466b35b2763fe3a6d))
+
 ## [1.1.8](https://github.com/Diaszano/pratoo/compare/v1.1.7...v1.1.8) (2026-12-17)
 
 ### Bug Fixes
